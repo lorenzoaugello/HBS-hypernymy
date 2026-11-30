@@ -1,4 +1,4 @@
-# Hierarchy Beyond Similarity: experiment code
+# Hierarchy Beyond Similarity
 
 This repository is behind the work in the paper **“Hierarchy Beyond Similarity: A Comparison between Taxonomic and Similarity Representations in Language Models.”**
 The paper is not published.
