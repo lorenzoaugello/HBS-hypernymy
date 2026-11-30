@@ -1,6 +1,7 @@
 # Hierarchy Beyond Similarity: experiment code
 
-This repository accompanies the work behind the paper **“Hierarchy Beyond Similarity: A Comparison between Taxonomic and Similarity Representations in Language Models.”**
+This repository is behind the work in the paper **“Hierarchy Beyond Similarity: A Comparison between Taxonomic and Similarity Representations in Language Models.”**
+The paper is not published.
 
 ## Environment
 
@@ -93,4 +94,4 @@ CSV outputs are written to `work/followup/`. Embedding caches are written to `wo
 
 ## Data and artifact disclosure
 
-The data builder derives its examples from WordNet noun synsets, filtered by the criteria and settings preserved in `src/hbs_dataset.py`. The paper PDF is not included in this code repository. 
+The data builder derives its examples from WordNet noun synsets, filtered by the criteria and settings preserved in `src/hbs_dataset.py`.  
