@@ -1,11 +1,11 @@
-# Hierarchy Beyond Similarity
+# Hierarchy Beyond Similarity (HBS)
 
-This repository is behind the work in the paper **“Hierarchy Beyond Similarity: A Comparison between Taxonomic and Similarity Representations in Language Models.”**
-The paper is not published.
+This repository represents the work behind the paper **“Hierarchy Beyond Similarity: A Comparison between Taxonomic and Similarity Representations in Language Models.”**
+Please note that the paper is not published.
 
 ## Environment
 
-Use Python 3.10 or 3.11. The dataset preparation uses NLTK WordNet and `wordfreq`; differences in those data/package versions may change the generated dataset. The preparation script writes a manifest with the runtime versions, configuration, aggregate counts, and dataset SHA-256. Retain that manifest with your run outputs.
+Python versions 3.10 or 3.11 are required. The dataset preparation uses [NLTK WordNet]([https://www.nltk.org/howto/wordnet.html])  and `wordfreq`; differences in those data/package versions may change the generated dataset. The preparation script writes a manifest with the runtime versions, configuration, aggregate counts, and dataset SHA-256. Retain that manifest with your run outputs.
 
 ```bash
 python -m venv .venv
@@ -22,7 +22,13 @@ The preparation script downloads NLTK's `wordnet` and `omw-1.4` corpora automati
 python -m nltk.downloader wordnet omw-1.4
 ```
 
-The code uses the Hugging Face IDs `gpt2`, `EleutherAI/pythia-1b`, `Qwen/Qwen2.5-1.5B`, and `bert-base-uncased`. The causal interventions use the first three. On first run, Transformers downloads the weights and tokenizers. GPU execution is strongly recommended for steering and ablation; CPU is supported but can take a long time and require substantial memory. Ensure enough disk space for four checkpoints, cached embeddings, and outputs.
+The models used in the code have the following Hugging Face IDs: 
+- `gpt2`
+- `EleutherAI/pythia-1b`
+- `Qwen/Qwen2.5-1.5B`
+- `bert-base-uncased`.
+
+The causal interventions use the first three only. On first run, Transformers downloads the weights and tokenizers. GPU execution is strongly recommended for steering and ablation;, while CPU is supported but can take a long time and require substantial memory. Therefore, ensure enough disk space for four checkpoints, cached embeddings, and outputs.
 
 ## Prepare the dataset
 
@@ -37,11 +43,11 @@ This writes:
 - `work/hbs_dataset.pkl` — `(wdf, pairs, chains)`, consumed by the experiment scripts.
 - `work/dataset_build_manifest.json` — configuration, package versions, counts, and SHA-256 for the generated pickle.
 
-The dataset build contains 6,875 words, 477 branches, 1,307 chains, and 15,011 pair rows. The script prints a warning if generated aggregate counts differ. To explicitly rebuild and replace an existing pickle, use `python scripts/prepare_dataset.py --force`.
+As reported in Section 3.1 of the paper, the dataset contains 6,875 words, 477 branches, 1,307 chains, and 15,011 pair rows. The script prints a warning if generated aggregate counts differ. To explicitly rebuild and replace an existing pickle, use `python scripts/prepare_dataset.py --force`.
 
 The source builder seeds its Python and NumPy RNGs and uses a CRC32 branch assignment for the 30/70 dev/test split. For exact row-level reproduction, also record the NLTK WordNet corpus version and the installed `wordfreq` version. `work/` is excluded from Git because it contains generated data and large model caches; commit or distribute the manifest separately if your release process requires it.
 
-Check the generated dataset before running the experiments:
+It is advised to check the generated dataset before running the experiments:
 
 ```bash
 python scripts/check_inputs.py
@@ -49,9 +55,9 @@ python scripts/check_inputs.py
 
 ## Run the experiments
 
-We define five code blocks to run (A-E).
+For clarity and easyness in following, we define five code blocks to run (A-E).
 
-Run all blocks in order, including the final evidence ledger:
+Run all blocks in order, ideally including the final evidence ledger:
 
 ```bash
 python scripts/run_experiments.py all
@@ -90,7 +96,9 @@ We recommend at least 1,000 bootstrap replicates for final results. Changing thi
 | `scripts/blocks/finalize_ledger.py` | Write an evidence ledger and print summary. |
 | `scripts/blocks/make_figures.py` | Produce a combined diagnostic figure. |
 
-CSV outputs are written to `work/followup/`. Embedding caches are written to `work/emb_<model>.npz`. Generated data, cached embeddings, and results are not committed. Keep the input row order unchanged: representations are aligned to `wdf.word` by position.
+The results for steering and ablation studies are mostly reported in the Appendix of the paper.
+
+CSV outputs are written to `work/followup/`. Embedding caches are written to `work/emb_<model>.npz`. Generated data, cached embeddings, and results are not committed and included in this repository, which from the beginning mimics the experiments explained in the paper. Keep the input row order unchanged: representations are aligned to `wdf.word` by position.
 
 ## Data and artifact disclosure
 
