@@ -5,7 +5,7 @@ Please note that the paper is not published.
 
 ## Environment
 
-Python versions 3.10 or 3.11 are required. The dataset preparation uses [NLTK WordNet]([https://www.nltk.org/howto/wordnet.html])  and `wordfreq`; differences in those data/package versions may change the generated dataset. The preparation script writes a manifest with the runtime versions, configuration, aggregate counts, and dataset SHA-256. Retain that manifest with your run outputs.
+Python versions 3.10 or 3.11 are required. The dataset preparation uses [NLTK WordNet](https://www.nltk.org/howto/wordnet.html) and `wordfreq`; differences in those data/package versions may change the generated dataset. The preparation script writes a manifest with the runtime versions, configuration, aggregate counts, and dataset SHA-256. Retain that manifest with your run outputs.
 
 ```bash
 python -m venv .venv
@@ -23,10 +23,10 @@ python -m nltk.downloader wordnet omw-1.4
 ```
 
 The models used in the code have the following Hugging Face IDs: 
-- `gpt2`
-- `EleutherAI/pythia-1b`
-- `Qwen/Qwen2.5-1.5B`
-- `bert-base-uncased`.
+- [`gpt2`](https://huggingface.co/openai-community/gpt2)
+- [`EleutherAI/pythia-1b`](https://huggingface.co/EleutherAI/pythia-1b)
+- [`Qwen/Qwen2.5-1.5B`](https://huggingface.co/Qwen/Qwen2.5-1.5B)
+- [`bert-base-uncased`](https://huggingface.co/google-bert/bert-base-uncased).
 
 The causal interventions use the first three only. On first run, Transformers downloads the weights and tokenizers. GPU execution is strongly recommended for steering and ablation;, while CPU is supported but can take a long time and require substantial memory. Therefore, ensure enough disk space for four checkpoints, cached embeddings, and outputs.
 
