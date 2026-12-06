@@ -5,7 +5,7 @@ Please note that the paper is not published.
 
 ## Environment
 
-Python versions 3.10 or 3.11 are required. The dataset preparation uses [NLTK WordNet](https://www.nltk.org/howto/wordnet.html) and `[wordfreq](https://pypi.org/project/wordfreq/)`; differences in those data/package versions may change the generated dataset. The preparation script writes a manifest with the runtime versions, configuration, aggregate counts, and dataset SHA-256. Retain that manifest with your run outputs.
+Python versions 3.10 or 3.11 are required. The dataset preparation uses [NLTK WordNet](https://www.nltk.org/howto/wordnet.html) and [wordfreq](https://pypi.org/project/wordfreq/); differences in those data/package versions may change the generated dataset. The preparation script writes a manifest with the runtime versions, configuration, aggregate counts, and dataset SHA-256. Retain that manifest with your run outputs.
 
 ```bash
 python -m venv .venv
